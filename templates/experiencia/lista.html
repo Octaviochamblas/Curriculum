@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Experiencia{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h5 mb-0">Experiencia (CRUD)</h1>
+  <a class="btn btn-primary btn-sm" href="{% url 'experiencia_create' %}">Nueva</a>
+</div>
+
+<div class="list-group">
+  {% for e in items %}
+    <div class="list-group-item">
+      <div class="d-flex justify-content-between flex-wrap">
+        <strong>{{ e.cargo }} — {{ e.empresa }}</strong>
+        <span class="text-muted">{{ e.periodo }}</span>
+      </div>
+      <div class="text-muted">{{ e.lugar }}</div>
+      <ul class="mb-2">
+        {% for linea in e.descripcion.splitlines %}
+            <li>{{ linea }}</li>
+        {% endfor %}
+       </ul>
+
+      <div class="d-flex gap-2">
+        <a class="btn btn-outline-secondary btn-sm" href="{% url 'experiencia_update' e.id %}">Editar</a>
+        <a class="btn btn-outline-danger btn-sm" href="{% url 'experiencia_delete' e.id %}">Eliminar</a>
+      </div>
+    </div>
+  {% empty %}
+    <div class="alert alert-info">Aún no hay experiencias.</div>
+  {% endfor %}
+</div>
+{% endblock %}

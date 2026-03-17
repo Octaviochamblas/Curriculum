@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% block title %}CV - Inicio{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+
+  <!-- PERFIL -->
+  <div class="col-12">
+    <div class="card shadow-sm cv-hero">
+      <div class="card-body">
+        <h1 class="h4 mb-1">Octavio Chamblas Navarrete</h1>
+        <p class="text-muted mb-0">Ingeniero Civil Químico — Magíster en Ingeniería Industrial</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPERIENCIA -->
+  <div class="col-12 col-lg-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h2 class="h5 mb-3">Experiencia laboral</h2>
+
+        {% if experiencias %}
+          <div class="list-group">
+            {% for e in experiencias %}
+              <div class="list-group-item">
+                <div class="d-flex justify-content-between flex-wrap">
+                  <strong>{{ e.cargo }} — {{ e.empresa }}</strong>
+                  <span class="text-muted">
+                    {{ e.fecha_inicio|date:"M Y" }} —
+                    {% if e.actual %}
+                      Actual
+                    {% else %}
+                      {{ e.fecha_fin|date:"M Y" }}
+                    {% endif %}
+                  </span>
+                </div>
+
+                {% if e.lugar %}
+                  <div class="text-muted">{{ e.lugar }}</div>
+                {% endif %}
+
+                {% if e.descripcion_items %}
+                    <ul class="cv-bullets mb-0 mt-2">
+                        {% for item in e.descripcion_items %}
+                        <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="alert alert-info mb-0">Aún no hay experiencias cargadas.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- FORMACIÓN (TÍTULOS + CERTIFICACIONES) -->
+  <div class="col-12 col-lg-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h2 class="h5 mb-3">Formación</h2>
+
+        <!-- TÍTULOS PROFESIONALES -->
+        <h3 class="h6 text-uppercase text-muted mb-2">Títulos profesionales</h3>
+
+        {% if estudios %}
+          <div class="list-group mb-4">
+            {% for f in estudios %}
+              <div class="list-group-item">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                  <div class="cv-accent-left">
+                    <div class="fw-semibold" style="font-size: 1.05rem;">{{ f.titulo }}</div>
+                    <div class="text-muted">
+                      {{ f.institucion }} —
+                      {{ f.fecha_inicio|date:"M Y" }}
+                      {% if f.fecha_fin %}
+                        – {{ f.fecha_fin|date:"M Y" }}
+                      {% endif %}
+                    </div>
+                  </div>
+                  <span class="badge bg-dark">Título</span>
+                </div>
+
+                {% if f.descripcion %}
+                  <div class="mt-2">{{ f.descripcion }}</div>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="alert alert-info">Aún no hay títulos cargados.</div>
+        {% endif %}
+
+        <!-- CERTIFICACIONES -->
+        <h3 class="h6 text-uppercase text-muted mb-2">Certificaciones</h3>
+
+        {% if certificaciones %}
+          <div class="list-group">
+            {% for f in certificaciones %}
+              <div class="list-group-item">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                  <div>
+                    <div class="fw-semibold">{{ f.titulo }}</div>
+                    <div class="text-muted">
+                      {{ f.institucion }} —
+                      {{ f.fecha_inicio|date:"M Y" }}
+                      {% if f.actual %}
+                        (Actual)
+                      {% elif f.fecha_fin %}
+                        – {{ f.fecha_fin|date:"M Y" }}
+                      {% endif %}
+                    </div>
+                  </div>
+                  <span class="badge bg-secondary">Certificación</span>
+                </div>
+
+                {% if f.descripcion %}
+                  <div class="mt-2">{{ f.descripcion }}</div>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="alert alert-info mb-0">Aún no hay certificaciones cargadas.</div>
+        {% endif %}
+
+      </div>
+    </div>
+  </div>
+
+  <!-- PROYECTOS -->
+  <div class="col-12">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="h5 mb-3">Proyectos personales</h2>
+
+        {% if proyectos %}
+          <div class="list-group">
+            {% for p in proyectos %}
+              <div class="list-group-item">
+                <div class="d-flex justify-content-between flex-wrap">
+                  <strong>{{ p.nombre }}</strong>
+                  {% if p.link %}
+                    <a href="{{ p.link }}" target="_blank">Ver</a>
+                  {% else %}
+                    <span class="text-muted small">Sin link</span>
+                  {% endif %}
+                </div>
+
+                {% if p.tecnologias %}
+                  <div class="text-muted">{{ p.tecnologias }}</div>
+                {% endif %}
+
+                {% if p.descripcion %}
+                  <p class="mb-0 mt-2">{{ p.descripcion }}</p>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="alert alert-info mb-0">Aún no hay proyectos cargados.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

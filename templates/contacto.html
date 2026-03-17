@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Contacto{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-md-8 col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h4 mb-2">Hablemos</h1>
+        <p class="text-muted mb-4">
+          Si te interesa contactarme por oportunidades laborales, proyectos o colaboración,
+          déjame un mensaje y responderé a la brevedad.
+        </p>
+
+        <form method="post" novalidate>
+          {% csrf_token %}
+
+          <div class="mb-3">
+            <label class="form-label">Nombre</label>
+            <input type="text" name="nombre" class="form-control" placeholder="Tu nombre" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-control" placeholder="tu@email.com" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Mensaje</label>
+            <textarea name="mensaje" rows="6" class="form-control"
+              placeholder="Cuéntame en qué puedo ayudarte…" required></textarea>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center">
+            <small class="text-muted">Tiempo de respuesta habitual: 24–48 hrs.</small>
+            <button type="submit" class="btn btn-primary px-4">Enviar</button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

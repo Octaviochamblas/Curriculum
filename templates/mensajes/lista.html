@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Mensajes recibidos{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <h1 class="mb-4">Mensajes recibidos</h1>
+
+  {% if mensajes %}
+    <div class="row g-3">
+      {% for mensaje in mensajes %}
+        <div class="col-12">
+          <a href="{% url 'mensaje_contacto_detalle' mensaje.pk %}" class="text-decoration-none text-dark">
+            <div class="card shadow-sm {% if not mensaje.leido %}border-primary{% endif %}">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div>
+                    <h5 class="card-title mb-1">
+                      {{ mensaje.nombre }}
+                      {% if not mensaje.leido %}
+                        <span class="badge bg-primary ms-2">Nuevo</span>
+                      {% endif %}
+                    </h5>
+                    <p class="mb-1"><strong>Email:</strong> {{ mensaje.email }}</p>
+                    <p class="mb-2"><strong>Fecha:</strong> {{ mensaje.fecha }}</p>
+                    <p class="card-text mb-0">{{ mensaje.mensaje|truncatechars:120 }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="alert alert-info">
+      No hay mensajes recibidos todavía.
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

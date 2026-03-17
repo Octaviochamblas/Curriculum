@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}Inicio | Curriculum Vitae{% endblock %}
+
+{% block content %}
+<div class="py-5">
+
+  <!-- HERO -->
+  <div class="row align-items-center g-4">
+    <div class="col-12 col-lg-7">
+      <div class="mb-3">
+        <span class="badge text-bg-light border">Disponible para oportunidades · Concepción / Remoto</span>
+      </div>
+
+      <h1 class="display-6 fw-bold mb-3">
+        Octavio Chamblas Navarrete
+      </h1>
+
+      <p class="lead text-muted mb-4">
+        Ingeniero Civil Químico — Magíster en Ingeniería Industrial.
+        Amplia experiencia en docencia, investigación y gestión de proyectos. Interesado en aportar al desarrollo y optimización de procesos industriales mediante análisis de datos y herramientas tecnológicas. Actualmente profundizando en análisis de datos y programación full-stack.      </p>
+
+      <div class="d-flex flex-wrap gap-2">
+        <a href="{% url 'cv' %}" class="btn btn-dark btn-lg">
+          Ver Curriculum
+        </a>
+        <a href="{% url 'contacto' %}" class="btn btn-outline-dark btn-lg">
+          Contacto
+        </a>
+      </div>
+
+      <div class="mt-4 d-flex flex-wrap gap-2 small text-muted">
+        <span class="border rounded-pill px-3 py-2">Docencia y Educación</span>
+        <span class="border rounded-pill px-3 py-2">Investigación & Gestión de proyectos</span>
+        <span class="border rounded-pill px-3 py-2">Programación & Datos</span>
+        <span class="border rounded-pill px-3 py-2">Procesos & Industria</span>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-5">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <h2 class="h5 fw-semibold mb-3">Resumen rápido</h2>
+
+          <div class="vstack gap-3">
+            <div class="d-flex justify-content-between">
+              <div class="text-muted">Especialidad</div>
+              <div class="fw-semibold">Docencia · Investigación · Programación</div>
+            </div>
+
+            <div class="d-flex justify-content-between">
+              <div class="text-muted">Ubicación</div>
+              <div class="fw-semibold">Concepción, Chile</div>
+            </div>
+
+            <div class="d-flex justify-content-between">
+              <div class="text-muted">Idiomas</div>
+              <div class="fw-semibold">Español · Inglés </div>
+            </div>
+
+            <hr class="my-1">
+
+            <div class="d-flex gap-2">
+              <a class="btn btn-outline-secondary w-100" href="{% url 'contacto' %}">
+                Escribirme
+              </a>
+              {% if user.is_authenticated and user.is_superuser %}
+                <a class="btn btn-secondary w-100" href="{% url 'experiencia_list' %}">
+                  Administrar CV
+                </a>
+              {% endif %}
+            </div>
+
+            <p class="small text-muted mb-0">
+              Este sitio reúne mi experiencia, formación y proyectos. Si tienes una oportunidad o proyecto, feliz de conversar.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 2 -->
+  <div class="row g-4 mt-5">
+    <div class="col-12 col-lg-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body p-4">
+          <h3 class="h6 text-uppercase text-muted mb-2">Lo que hago</h3>
+          <p class="mb-0">
+            Docencia en ciencias e ingeniería, desarrollo de proyectos y análisis de información.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body p-4">
+          <h3 class="h6 text-uppercase text-muted mb-2">Cómo trabajo</h3>
+          <p class="mb-0">
+            Explico problemas complejos de forma clara, trabajo con datos y estructuro soluciones paso a paso.          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body p-4">
+          <h3 class="h6 text-uppercase text-muted mb-2">Qué busco</h3>
+          <p class="mb-0">
+            Proyectos donde pueda aplicar ingeniería y/o análisis de datos/herramientas de programación.          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER MINI -->
+  <div class="text-center text-muted small mt-5">
+    © {% now "Y" %} · Curriculum Vitae
+  </div>
+
+</div>
+{% endblock %}
